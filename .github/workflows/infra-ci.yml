@@ -1,8 +1,8 @@
 name: infra CI (reusable)
 
 # Reusable CI for infrastructure. Not self-triggering — called by ci.yml via
-# `uses:`. Validates the CloudFormation templates with cfn-lint and the helper
-# shell scripts with shellcheck.
+# `uses:`. Validates the CloudFormation template with cfn-lint, the helper shell
+# scripts with shellcheck, and the Terraform configs with fmt + validate.
 on:
   workflow_call:
 
@@ -62,3 +62,25 @@ jobs:
           if [ "$FOUND" -eq 0 ]; then
             echo "No shell scripts found under infra/ — nothing to lint."
           fi
+
+      # Pinned to the version used locally: a newer fmt or validate could fail
+      # on code that a local run calls clean.
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: '1.16.4'
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -diff -recursive infra/terraform
+
+      # -backend=false skips the S3 state bucket, so this needs no AWS
+      # credentials. validate checks the code only; it never contacts AWS.
+      - name: Validate Terraform configs
+        run: |
+          set -euo pipefail
+          for dir in infra/terraform/*/; do
+            echo "::group::terraform validate $dir"
+            terraform -chdir="$dir" init -backend=false -input=false
+            terraform -chdir="$dir" validate
+            echo "::endgroup::"
+          done

@@ -1,5 +1,5 @@
-# The load balancer. AWS runs its nodes in both subnets, each one an ENI
-# wearing the alb group, and one DNS name fronts them all. Use the name, never
+# The load balancer. AWS runs its nodes in both subnets, each with an
+# ENI wearing the alb group, and one DNS name fronts them all. Use the name, never
 # the IPs: they change as AWS replaces nodes. Bills from creation,
 # ~$0.0225/hr, with or without traffic, and accepts nothing until a listener
 # exists.

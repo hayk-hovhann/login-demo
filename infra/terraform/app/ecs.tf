@@ -149,7 +149,7 @@ resource "aws_ecs_service" "frontend" {
 # deletes the logs you need to diagnose it.
 #
 # run-migration.sh starts it by the family the migrate_task_definition_family
-# output names, and supplies the network config itself (:61), the db client
+# output names, and supplies the network config itself (:65), the db client
 # group included.
 resource "aws_ecs_task_definition" "migrate" {
   family                   = "${var.app_name}-migrate"
@@ -331,7 +331,7 @@ resource "aws_ecs_service" "backend" {
   }
 
   # Two writers on one field, as on the frontend: CD owns the revision after
-  # create (cd.yml:171).
+  # create (cd.yml:176).
   lifecycle {
     ignore_changes = [task_definition]
   }

@@ -3,8 +3,7 @@
 # find them. Terraform cannot create CloudFormation exports, and HashiCorp's
 # advice is to publish to a separate store rather than have readers open this
 # config's state; a store also serves readers that aren't Terraform. The app
-# reads these with data "aws_ssm_parameter", the bastion through an
-# AWS::SSM::Parameter::Value<...> parameter, the scripts with
+# and the bastion read these with data "aws_ssm_parameter", the scripts with
 # aws ssm get-parameter.
 #
 # Standard tier, pinned: free, and 4 KB is plenty for an id. Left unset it is
