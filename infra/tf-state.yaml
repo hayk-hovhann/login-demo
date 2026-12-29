@@ -7,8 +7,8 @@ Description: 'login-demo Terraform state bucket — holds terraform.tfstate for 
 # Terraform keeps its state in this bucket, so the bucket has to exist before
 # Terraform can run — Terraform can't create the place it records what it
 # created. CloudFormation keeps its record inside AWS (the stack), so it has
-# no such chicken-and-egg problem, and it already owns the other permanent
-# layers (ci-ecr, network).
+# no such chicken-and-egg problem. Every other layer is Terraform, under
+# infra/terraform/.
 #
 # COST: effectively $0. A state file is a few KB; versioning keeps old copies
 # and the lifecycle rule expires them after 30 days.

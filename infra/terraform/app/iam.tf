@@ -1,6 +1,6 @@
-# The task execution role. What Fargate itself uses to START a task, before
-# any app code runs: pull the image from ECR, ship logs to CloudWatch, and
-# fetch secrets to inject as env vars.
+# The task execution role. What Fargate itself uses, never the app code:
+# to START a task (pull the image from ECR, fetch secrets to inject as env
+# vars), then to ship its logs to CloudWatch for as long as it runs.
 #
 # Split into three resources, like the security-group rules: the role, the
 # AWS-managed policy attached to it, and an inline policy. aws_iam_role's own
