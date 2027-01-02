@@ -1,5 +1,5 @@
 # The network layer publishes its values to SSM Parameter Store, one parameter
-# per output of infra/terraform/network; this config reads them by name, as
+# per output of infra/terraform/prod/network; this config reads them by name, as
 # database.tf reads data's. The network is permanent, so unlike data's these
 # are always there.
 #
