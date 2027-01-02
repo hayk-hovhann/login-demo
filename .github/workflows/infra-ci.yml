@@ -76,14 +76,15 @@ jobs:
       # -backend=false skips the S3 state bucket, so this needs no AWS
       # credentials. validate checks the code only; it never contacts AWS.
       # modules/ is skipped: a module is validated through the config that
-      # calls it.
+      # calls it. prod/ and staging/ hold one config per layer, so the loop goes
+      # into them.
       - name: Validate Terraform configs
         run: |
           set -euo pipefail
-          for dir in infra/terraform/*/; do
-            if [ "$dir" = "infra/terraform/modules/" ]; then
-              continue
-            fi
+          for dir in infra/terraform/*/ infra/terraform/{prod,staging}/*/; do
+            case "$dir" in
+              infra/terraform/modules/ | infra/terraform/prod/ | infra/terraform/staging/) continue ;;
+            esac
             echo "::group::terraform validate $dir"
             terraform -chdir="$dir" init -backend=false -input=false
             terraform -chdir="$dir" validate

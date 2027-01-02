@@ -1,4 +1,4 @@
-# The production network. The resources are in ../modules/network; this config
+# The production network. The resources are in ../../modules/network; this config
 # holds the state and the values. Permanent: every other layer is built inside
 # it, and it costs nothing at rest.
 #
@@ -19,7 +19,8 @@ terraform {
   }
 
   # Same bucket as app and data, its own key. Literals only, as in every
-  # backend block.
+  # backend block. The key has no prod/ prefix because the state is older than
+  # the folder: a new key would point at an empty state.
   backend "s3" {
     bucket       = "login-demo-tfstate-583534901308"
     key          = "network/terraform.tfstate"
